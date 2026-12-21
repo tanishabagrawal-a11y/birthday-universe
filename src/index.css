@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Special+Elite&display=swap');
+
+:root {
+  --paper: #f3ead8;
+  --ink: #3b2f2a;
+  --stamp: #a3392f;
+  --tape: #d9c79a;
+  --font-serif: 'Fraunces', serif;
+  --font-hand: 'Caveat', cursive;
+  --font-type: 'Special Elite', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { min-height: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+}
+
+.label { font-family: var(--font-type); color: var(--stamp); letter-spacing: 0.12em; font-size: 0.8rem; }
+
+.btn {
+  font-family: var(--font-type);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #fffaf0;
+  background: var(--stamp);
+  border: none;
+  padding: 14px 28px;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(59, 47, 42, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover:not(:disabled) { transform: translate(-1px, -2px) rotate(-1deg); box-shadow: 5px 7px 0 rgba(59, 47, 42, 0.3); }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(59, 47, 42, 0.3); }
+.btn:disabled { opacity: 0.65; cursor: default; }
+.btn-ghost { background: transparent; color: #fff4dc; border: 1.5px solid #fff4dc; box-shadow: none; }
+
+/* ---------- page 1: the cover ---------- */
+.cover {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 6px;
+}
+.title { font-size: clamp(2.4rem, 9vw, 4.4rem); line-height: 1.05; font-weight: 600; margin: 14px 0 10px; }
+.subtitle { font-family: var(--font-hand); font-size: clamp(1.4rem, 4vw, 1.9rem); margin-bottom: 30px; }
+
+/* paper grain and soft aged edges over the whole cover */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.34  0 0 0 0 0.22  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(160, 115, 70, 0.16) 100%);
+}
+
+/* the button: gentle lift on hover */
+.cover .btn { background: #a3392f; transition: background 0.3s ease, box-shadow 0.3s ease; }
+.cover .btn:hover { background: #b2433a; box-shadow: 5px 9px 0 rgba(59, 47, 42, 0.26), 0 16px 28px rgba(143, 47, 58, 0.22); }
+.cover .btn:active { box-shadow: 1px 2px 0 rgba(59, 47, 42, 0.3); }
+.cover .btn svg { transition: transform 0.3s ease; }
+.cover .btn:hover svg { transform: translateX(5px); }
+
+/* ---------- cover decorations ---------- */
+.decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; --corner: clamp(130px, 24vw, 320px); }
+.deco { position: absolute; }
+
+.corner { position: absolute; width: var(--corner); height: var(--corner); }
+.corner svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.corner.tl { top: 0; left: 0; }
+.corner.tr { top: 0; right: 0; }
+.corner.tr svg { transform: scaleX(-1); }
+.corner.bl { bottom: 0; left: 0; }
+.corner.bl svg { transform: scaleY(-1); }
+.corner.br { bottom: 0; right: 0; }
+.corner.br svg { transform: scale(-1, -1); }
+
+.tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 120px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    radial-gradient(circle, rgba(143, 47, 58, 0.35) 1.4px, transparent 1.6px) 0 0 / 12px 12px,
+    rgba(227, 163, 168, 0.55);
+  box-shadow: 0 1px 3px rgba(59, 47, 42, 0.12);
+  clip-path: polygon(0 8%, 3% 0, 6% 8%, 9% 0, 12% 8%, 15% 0, 18% 8%, 21% 0, 24% 8%, 27% 0, 30% 8%, 33% 0, 36% 8%, 39% 0, 42% 8%, 45% 0, 48% 8%, 51% 0, 54% 8%, 57% 0, 60% 8%, 63% 0, 66% 8%, 69% 0, 72% 8%, 75% 0, 78% 8%, 81% 0, 84% 8%, 87% 0, 90% 8%, 93% 0, 96% 8%, 100% 0, 100% 92%, 97% 100%, 94% 92%, 91% 100%, 88% 92%, 85% 100%, 82% 92%, 79% 100%, 76% 92%, 73% 100%, 70% 92%, 67% 100%, 64% 92%, 61% 100%, 58% 92%, 55% 100%, 52% 92%, 49% 100%, 46% 92%, 43% 100%, 40% 92%, 37% 100%, 34% 92%, 31% 100%, 28% 92%, 25% 100%, 22% 92%, 19% 100%, 16% 92%, 13% 100%, 10% 92%, 7% 100%, 4% 92%, 1% 100%, 0 92%);
+}
+
+.scribble { position: absolute; font-family: var(--font-hand); color: #8f2f3a; opacity: 0.7; white-space: nowrap; }
+.footnote { bottom: 3.2%; left: 50%; transform: translateX(-50%) rotate(-2deg); font-size: 1.35rem; }
+.xo { bottom: 9%; right: 24%; transform: rotate(-8deg); font-size: 1.6rem; }
+
+@media (max-width: 640px) { .hide-sm { display: none; } .footnote { font-size: 1.15rem; } }
+@media (min-width: 641px) { .hide-lg { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover .btn, .cover .btn svg { transition: none; }
+}
+
+/* ---------- page 2: the full-screen scene ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8e6bd 0%, #efca8c 55%, #d8a062 100%);
+}
+
+/* soft light rays and sun glow, like sun through a window */
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: repeating-linear-gradient(115deg, transparent 0 110px, rgba(255, 250, 232, 0.28) 110px 190px);
+  transform: rotate(4deg);
+}
+.sun {
+  position: absolute;
+  top: -10%;
+  right: -6%;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 214, 0.95), rgba(255, 246, 214, 0) 65%);
+}
+
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 17%;
+  background: linear-gradient(180deg, #a8703a, #7d4f27);
+  border-top: 3px solid rgba(60, 36, 18, 0.5);
+}
+
+.layer { position: absolute; inset: 0; }
+
+.actor { position: absolute; bottom: 7%; }
+.figure { display: block; width: 100%; height: auto; }
+
+.shadow {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -2%;
+  height: 6%;
+  border-radius: 50%;
+  background: rgba(40, 22, 10, 0.35);
+}
+
+.dust {
+  position: absolute;
+  left: 20%;
+  bottom: 2%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 244, 220, 0.55);
+}
+
+.burst { position: absolute; pointer-events: none; }
+.burst span { position: absolute; display: block; }
+
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.5%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- the reveal ---------- */
+.reveal {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 36px 20px 40px;
+  background: rgba(40, 24, 12, 0.62);
+}
+.reveal > :first-child { margin-top: auto; }
+.reveal > :last-child { margin-bottom: auto; }
+
+.polaroid {
+  position: relative;
+  width: min(82vw, 320px);
+  flex-shrink: 0;
+  background: #fffaf0;
+  padding: 14px 14px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  background: var(--tape);
+  opacity: 0.85;
+  transform: translateX(-50%) rotate(-3deg);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 35%;
+  filter: sepia(0.1) contrast(1.02);
+}
+.note-hand { font-family: var(--font-hand); font-size: 2rem; line-height: 1.12; text-align: center; margin-top: 14px; color: var(--ink); }
+.note-hand strong { color: var(--stamp); }
+
+.note-greeting {
+  max-width: 340px;
+  text-align: center;
+  font-style: italic;
+  line-height: 1.55;
+  color: #fff4dc;
+}
