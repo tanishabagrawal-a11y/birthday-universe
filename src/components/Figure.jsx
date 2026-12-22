@@ -53,7 +53,7 @@ export default function Figure({ variant, mode }) {
       ? loop(45 * dir, -45 * dir, 0.2)
       : her
         ? hold(0)
-        : loop(135, 165, 0.35) // Adi waves at her
+        : hold(0) // Adi just stands and waits
   const armFront = hug ? hold(-112 * dir) : run ? loop(-45 * dir, 45 * dir, 0.2) : hold(0)
 
   const legA = hug ? loop(-10, 14, 0.5) : run ? loop(-38, 38, 0.2) : hold(0)

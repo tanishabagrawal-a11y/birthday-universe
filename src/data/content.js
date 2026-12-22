@@ -6,7 +6,7 @@ export const content = {
   landing: {
     label: 'NO. 001 · A LITTLE SCRAPBOOK',
     headline: 'Happy Birthday',
-    subline: 'Warning: contains hugs, bad jokes and zero refunds.',
+    subline: 'For the one who makes every ordinary day feel like a favorite memory',
     button: 'Open your gift',
   },
 

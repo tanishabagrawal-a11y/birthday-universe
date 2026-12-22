@@ -114,6 +114,7 @@ function CornerArt({ swap }) {
   )
 }
 
+
 /* ---------- burgundy lilies ---------- */
 
 const LILY = { deep: '#4a0d16', dark: '#7a1624', mid: '#9b1f30', light: '#c4414f' }
@@ -313,7 +314,7 @@ function Twinkle({ children, x, y, size = 12, dur = 4, delay = 0, hide }) {
   )
 }
 
-function Corner({ pos, swap, lily, delay = 0 }) {
+function Corner({ pos, src, delay = 0 }) {
   const reduce = useReducedMotion()
   const origin = { tl: '0% 0%', tr: '100% 0%', bl: '0% 100%', br: '100% 100%' }[pos]
   return (
@@ -328,9 +329,7 @@ function Corner({ pos, swap, lily, delay = 0 }) {
         rotate: { duration: 9, repeat: Infinity, ease: 'easeInOut', delay },
       }}
     >
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        {lily ? <LilyArt /> : <CornerArt swap={swap} />}
-      </svg>
+      <img src={src} alt="" draggable="false" />
     </motion.div>
   )
 }
@@ -344,10 +343,6 @@ export default function Decor() {
     <div className="decor" aria-hidden="true">
       <div className="tape" />
 
-      <Corner pos="tl" />
-      <Corner pos="tr" lily delay={1.5} />
-      <Corner pos="bl" lily delay={3} />
-      <Corner pos="br" delay={4.5} />
 
       {/* hearts */}
       <Float x="29%" y="13%" size={22} rot={-14} dur={7} amp={8}><Heart size={22} color={P.red} /></Float>
@@ -361,8 +356,6 @@ export default function Decor() {
       <Float x="93%" y="55%" size={18} rot={14} dur={8} amp={6} delay={2.2} hide="sm"><Heart size={18} color={P.pink} /></Float>
 
       {/* loose flowers drifting slowly */}
-      <Float x="18%" y="61%" size={34} rot={10} dur={10} amp={6} delay={1} hide="sm"><svg width="34" height="34" viewBox="-17 -17 34 34"><Daisy /></svg></Float>
-      <Float x="87%" y="33%" size={46} rot={-8} dur={11} amp={6} delay={2} hide="sm"><svg width="50" height="50" viewBox="-50 -50 100 100"><Lily /></svg></Float>
 
       {/* sparkles and dots */}
       <Twinkle x="20%" y="20%" size={14} dur={4}><Sparkle size={14} /></Twinkle>
@@ -382,7 +375,6 @@ export default function Decor() {
       <Twinkle x="10%" y="58%" size={3} delay={2.5} hide="sm"><Dot size={3} color={P.gold} /></Twinkle>
 
       {/* scrapbook doodles and little handwritten accents */}
-      <Float x="22%" y="9%" size={34} rot={-8} still hide="sm"><Doodle kind="swirl" color={P.brown} /></Float>
       <Float x="76%" y="88%" size={54} rot={-4} still hide="sm"><Doodle kind="squiggle" color={P.burgundy} /></Float>
       <Float x="8%" y="41%" size={26} rot={8} still hide="sm"><Doodle kind="star" color={P.burgundy} /></Float>
       <Float x="82%" y="9%" size={60} rot={6} still hide="sm"><Doodle kind="arc" color={P.brown} /></Float>
